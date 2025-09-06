@@ -31,14 +31,22 @@
    ```
 3. **Запустите проект:**
    ```sh
-   # Команда запуска
+   docker build -t flask-server . #Сборка образа
+
+   docker run -d -p 8080:8000 --name server flask-server #Запуск контейнера с пробросом порта
+
+   docker ps  # находит ID контейнера
+   docker stop <container_id> # остановка контейнера
+   
+   docker rm <container_id> # Удаление контейнера
+   docker rmi flask-server # Удаление образа
    ```
 
 ---
 
 ## 🛠️ Используемые технологии
 
-- Python / C++ / Java
+- Python / Flask
 - VS Code
 - Git
 
