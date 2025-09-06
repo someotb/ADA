@@ -31,9 +31,9 @@
    ```
 3. **Запустите проект:**
    ```sh
-   docker build -t flask-server . #Сборка образа
+   docker build -t flask-server . # Сборка образа
 
-   docker run -d -p 8080:8000 --name server flask-server #Запуск контейнера с пробросом порта
+   docker run -d -p 8080:8000 --name server flask-server # Запуск контейнера с пробросом порта
 
    docker ps  # находит ID контейнера
    docker stop <container_id> # остановка контейнера
