@@ -41,22 +41,3 @@
    docker rm <container_id> # Удаление контейнера
    docker rmi flask-server # Удаление образа
    ```
-
----
-
-## 🛠️ Используемые технологии
-
-- Python / Flask
-- VS Code
-- Git
-
----
-
-## 📞 Контакты
-
-- Email: llyryk934@gmail.com
-- Telegram: [@watashia12](https://t.me/watashia12)
-
----
-
-> _Успехов в изучении и разработке!_
