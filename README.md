@@ -14,3 +14,16 @@ This repository contains projects and assignments for the **Automation of Work P
 1. **Clone the repository:**
    ```bash
    git clone https://github.com/yourusername/arp_ivt.git
+
+## 🛠️ Используемые технологии
+
+- Python / Flask
+- VS Code
+- Git
+
+## 📞 Контакты
+
+- Email: llyryk934@gmail.com
+- Telegram: [@watashia12](https://t.me/watashia12)
+
+> _Успехов в изучении и разработке!_
