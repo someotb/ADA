@@ -1,75 +1,94 @@
+# .gitlab-ci.yml
+# Multi-arch Docker image build & push using docker buildx
+# Builds for linux/amd64 and linux/arm64 and pushes to GitLab Container Registry.
+# Behavior (matches задание + Definition of Done):
+#  - On ordinary git push (branch/commit) pipeline is CREATED but jobs are SKIPPED.
+#  - On git tag push (git push --tags or git push origin v1) the pipeline RUNS and builds/pushes image.
+# Tags pushed to registry:
+#  - If pipeline runs for a tag: pushes both the git tag (e.g. v1) and the short commit SHA (CI_COMMIT_SHORT_SHA, first 8 chars).
+#  - If you want builds on commits too, see the notes below (change rules).
+
 image: docker:24
 
-
 stages:
-- build
-
+  - build
 
 variables:
-# Docker-in-Docker settings
-DOCKER_HOST: "tcp://docker:2375"
-DOCKER_TLS_CERTDIR: ""
-# Platforms to build for
-DOCKER_BUILD_PLATFORMS: "linux/amd64,linux/arm64"
-BUILDX_BUILDER: "multi-builder"
-
+  # Docker-in-Docker settings
+  DOCKER_HOST: "tcp://docker:2375"
+  DOCKER_TLS_CERTDIR: ""
+  # Platforms to build for
+  DOCKER_BUILD_PLATFORMS: "linux/amd64,linux/arm64"
+  BUILDX_BUILDER: "multi-builder"
 
 build-and-push:
-stage: build
-# Use docker:dind service so buildx can create multi-arch images
-services:
-- name: docker:dind
-alias: docker
-# NOTE: runner must be `privileged = true` (Docker executor) for buildx multiarch and binfmt registration
-before_script:
-- echo "Logging in to GitLab Container Registry..."
-- docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
-- |
-# Register QEMU binfmt for cross-building (requires privileged runner)
-docker run --rm --privileged tonistiigi/binfmt --install all || true
-- |
-# create or reuse a buildx builder
-if ! docker buildx inspect "$BUILDX_BUILDER" >/dev/null 2>&1; then
-docker buildx create --name "$BUILDX_BUILDER" --driver docker-container --use
-else
-docker buildx use "$BUILDX_BUILDER"
-fi
-docker buildx inspect --bootstrap
-script:
-- |
-# Decide which tags to push: if this pipeline is for a git tag - push both git tag and short sha;
-# otherwise push only short sha. (By rules below this job runs for tags only.)
-if [ -n "$CI_COMMIT_TAG" ]; then
-TAGS=("$CI_COMMIT_TAG" "$CI_COMMIT_SHORT_SHA")
-else
-TAGS=("$CI_COMMIT_SHORT_SHA")
-fi
+  stage: build
+  # Use docker:dind service so buildx can create multi-arch images
+  services:
+    - name: docker:dind
+      alias: docker
+  # NOTE: runner must be `privileged = true` (Docker executor) for buildx multiarch and binfmt registration
+  before_script:
+    - echo "Logging in to GitLab Container Registry..."
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
+    - |
+      # Register QEMU binfmt for cross-building (requires privileged runner)
+      docker run --rm --privileged tonistiigi/binfmt --install all || true
+    - |
+      # create or reuse a buildx builder
+      if ! docker buildx inspect "$BUILDX_BUILDER" >/dev/null 2>&1; then
+        docker buildx create --name "$BUILDX_BUILDER" --driver docker-container --use
+      else
+        docker buildx use "$BUILDX_BUILDER"
+      fi
+      docker buildx inspect --bootstrap
+  script:
+    - |
+      # Decide which tags to push: if this pipeline is for a git tag - push both git tag and short sha;
+      # otherwise push only short sha. (By rules below this job runs for tags only.)
+      if [ -n "$CI_COMMIT_TAG" ]; then
+        TAGS=("$CI_COMMIT_TAG" "$CI_COMMIT_SHORT_SHA")
+      else
+        TAGS=("$CI_COMMIT_SHORT_SHA")
+      fi
 
+      BUILD_TAG_ARGS=()
+      for t in "${TAGS[@]}"; do
+        BUILD_TAG_ARGS+=( -t "$CI_REGISTRY_IMAGE:$t" )
+      done
 
-BUILD_TAG_ARGS=()
-for t in "${TAGS[@]}"; do
-BUILD_TAG_ARGS+=( -t "$CI_REGISTRY_IMAGE:$t" )
-done
+      echo "Will build for platforms: $DOCKER_BUILD_PLATFORMS"
+      echo "Will push tags: ${TAGS[*]} -> $CI_REGISTRY_IMAGE"
 
+      # Build and push multi-arch image
+      docker buildx build --platform "$DOCKER_BUILD_PLATFORMS" "${BUILD_TAG_ARGS[@]}" --push .
 
-echo "Will build for platforms: $DOCKER_BUILD_PLATFORMS"
-echo "Will push tags: ${TAGS[*]} -> $CI_REGISTRY_IMAGE"
+  # Run only on tag pipelines. For normal pushes the pipeline will still be CREATED but jobs will be skipped.
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: on_success
+    - when: never
 
+  # Optional: make sure your runner has this tag, or remove this line
+  tags:
+    - docker
 
-# Build and push multi-arch image
-docker buildx build --platform "$DOCKER_BUILD_PLATFORMS" "${BUILD_TAG_ARGS[@]}" --push .
+  allow_failure: false
 
+# End of file
 
-# Run only on tag pipelines. For normal pushes the pipeline will still be CREATED but jobs will be skipped.
-rules:
-- if: $CI_COMMIT_TAG
-when: on_success
-- when: never
+# NOTES & troubleshooting:
+# 1) Runner requirements:
+#    - Use Docker executor (not shell) with `privileged = true` (required for docker:dind + buildx multi-arch builds).
+#    - If you don't have a privileged runner, you can build on GitLab CI using a remote builder (e.g. GitHub Actions, or build on your own VM) or use kaniko (but multi-arch via kaniko is harder).
+# 2) To enable builds on branch commits (so that a commit push also produces the short-sha tagged image), replace the `rules:` block with e.g.:
+#      rules:
+#        - if: $CI_COMMIT_TAG
+#          when: on_success
+#        - if: $CI_PIPELINE_SOURCE == "push"
+#          when: on_success
+#        - when: never
+#    That will run on pushes and tags. But per Definition of Done you likely want builds to run only for tags.
+# 3) CI_REGISTRY*, CI_REGISTRY_IMAGE and CI_COMMIT_SHORT_SHA are built-in GitLab variables; no extra configuration required to compute image name.
+# 4) If you want to add labels, build args, or a specific Dockerfile path, extend the docker buildx command accordingly.
 
-
-# Optional: make sure your runner has this tag, or remove this line
-tags:
-- docker
-
-
-allow_failure: false
