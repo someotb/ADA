@@ -69,10 +69,6 @@ build-and-push:
       when: on_success
     - when: never
 
-  # Optional: make sure your runner has this tag, or remove this line
-  tags:
-    - docker
-
   allow_failure: false
 
 # End of file
