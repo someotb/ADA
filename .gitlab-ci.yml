@@ -1,0 +1,75 @@
+image: docker:24
+
+
+stages:
+- build
+
+
+variables:
+# Docker-in-Docker settings
+DOCKER_HOST: "tcp://docker:2375"
+DOCKER_TLS_CERTDIR: ""
+# Platforms to build for
+DOCKER_BUILD_PLATFORMS: "linux/amd64,linux/arm64"
+BUILDX_BUILDER: "multi-builder"
+
+
+build-and-push:
+stage: build
+# Use docker:dind service so buildx can create multi-arch images
+services:
+- name: docker:dind
+alias: docker
+# NOTE: runner must be `privileged = true` (Docker executor) for buildx multiarch and binfmt registration
+before_script:
+- echo "Logging in to GitLab Container Registry..."
+- docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
+- |
+# Register QEMU binfmt for cross-building (requires privileged runner)
+docker run --rm --privileged tonistiigi/binfmt --install all || true
+- |
+# create or reuse a buildx builder
+if ! docker buildx inspect "$BUILDX_BUILDER" >/dev/null 2>&1; then
+docker buildx create --name "$BUILDX_BUILDER" --driver docker-container --use
+else
+docker buildx use "$BUILDX_BUILDER"
+fi
+docker buildx inspect --bootstrap
+script:
+- |
+# Decide which tags to push: if this pipeline is for a git tag - push both git tag and short sha;
+# otherwise push only short sha. (By rules below this job runs for tags only.)
+if [ -n "$CI_COMMIT_TAG" ]; then
+TAGS=("$CI_COMMIT_TAG" "$CI_COMMIT_SHORT_SHA")
+else
+TAGS=("$CI_COMMIT_SHORT_SHA")
+fi
+
+
+BUILD_TAG_ARGS=()
+for t in "${TAGS[@]}"; do
+BUILD_TAG_ARGS+=( -t "$CI_REGISTRY_IMAGE:$t" )
+done
+
+
+echo "Will build for platforms: $DOCKER_BUILD_PLATFORMS"
+echo "Will push tags: ${TAGS[*]} -> $CI_REGISTRY_IMAGE"
+
+
+# Build and push multi-arch image
+docker buildx build --platform "$DOCKER_BUILD_PLATFORMS" "${BUILD_TAG_ARGS[@]}" --push .
+
+
+# Run only on tag pipelines. For normal pushes the pipeline will still be CREATED but jobs will be skipped.
+rules:
+- if: $CI_COMMIT_TAG
+when: on_success
+- when: never
+
+
+# Optional: make sure your runner has this tag, or remove this line
+tags:
+- docker
+
+
+allow_failure: false
