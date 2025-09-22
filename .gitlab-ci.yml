@@ -31,6 +31,7 @@ build-and-push:
         DOCKER_HOST: "tcp://docker:2375"
   # NOTE: runner must be `privileged = true` (Docker executor) for buildx multiarch and binfmt registration
   before_script:
+    - echo "DOCKER_HOST is $DOCKER_HOST"
     - echo "Logging in to GitLab Container Registry..."
     - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
     - |
