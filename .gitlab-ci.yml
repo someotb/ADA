@@ -27,6 +27,8 @@ build-and-push:
   services:
     - name: docker:dind
       alias: docker
+      variables:
+        DOCKER_HOST: "tcp://docker:2375"
   # NOTE: runner must be `privileged = true` (Docker executor) for buildx multiarch and binfmt registration
   before_script:
     - echo "Logging in to GitLab Container Registry..."
