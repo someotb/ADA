@@ -45,6 +45,7 @@ build-and-push:
       docker buildx inspect --bootstrap
   script:
     - |
+      #!/bin/bash
       # Decide which tags to push: if this pipeline is for a git tag - push both git tag and short sha;
       # otherwise push only short sha. (By rules below this job runs for tags only.)
       if [ -n "$CI_COMMIT_TAG" ]; then
