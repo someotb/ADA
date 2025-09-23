@@ -46,17 +46,15 @@ build-and-push:
   
   script:
     - |
-      #!/bin/bash
-      # Decide which tags to push: if this pipeline is for a git tag - push both git tag and short sha;
       if [ -n "$CI_COMMIT_TAG" ]; then
-        TAGS=("$CI_COMMIT_TAG" "$CI_COMMIT_SHORT_SHA")
+        TAGS="$CI_COMMIT_TAG $CI_COMMIT_SHORT_SHA"
       else
-        TAGS=("$CI_COMMIT_SHORT_SHA")
+        TAGS="$CI_COMMIT_SHORT_SHA"
       fi
 
-      BUILD_TAG_ARGS=()
-      for t in "${TAGS[@]}"; do
-        BUILD_TAG_ARGS+=(-t "$CI_REGISTRY_IMAGE:$t")
+      BUILD_TAG_ARGS=""
+      for t in $TAGS; do
+        BUILD_TAG_ARGS="$BUILD_TAG_ARGS -t $CI_REGISTRY_IMAGE:$t"
       done
 
       echo "Will build for platforms: $DOCKER_BUILD_PLATFORMS"
