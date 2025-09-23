@@ -1,9 +1,9 @@
-FROM python:3.11-slim
+FROM python:3.10-slim
 
-WORKDIR /app
+RUN pip install flask
 
-COPY . /app
+COPY server.py .
 
-RUN pip install --no-cache-dir
+EXPOSE 8000
 
-CMD ["python3", "-m", "http.server", "8080"]
+CMD ["python", "server.py"]
