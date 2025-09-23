@@ -44,24 +44,24 @@ build-and-push:
       fi
       docker buildx inspect --bootstrap
   
-  script:
-    - |
-      if [ -n "$CI_COMMIT_TAG" ]; then
-        TAGS="$CI_COMMIT_TAG $CI_COMMIT_SHORT_SHA"
-      else
-        TAGS="$CI_COMMIT_SHORT_SHA"
-      fi
+    script:
+      - |
+        if [ -n "$CI_COMMIT_TAG" ]; then
+          TAGS="$CI_COMMIT_TAG $CI_COMMIT_SHORT_SHA"
+        else
+          TAGS="$CI_COMMIT_SHORT_SHA"
+        fi
 
-      BUILD_TAG_ARGS=""
-      for t in $TAGS; do
-        BUILD_TAG_ARGS="$BUILD_TAG_ARGS -t $CI_REGISTRY_IMAGE:$t"
-      done
+        BUILD_TAG_ARGS=""
+        for t in $TAGS; do
+          BUILD_TAG_ARGS="$BUILD_TAG_ARGS -t $CI_REGISTRY_IMAGE:$t"
+        done
 
-      echo "Will build for platforms: $DOCKER_BUILD_PLATFORMS"
-      echo "Will push tags: ${TAGS[*]} -> $CI_REGISTRY_IMAGE"
+        echo "Will build for platforms: $DOCKER_BUILD_PLATFORMS"
+        echo "Will push tags: $TAGS -> $CI_REGISTRY_IMAGE"
 
-      # Build and push multi-arch image
-      docker buildx build --platform "$DOCKER_BUILD_PLATFORMS" "${BUILD_TAG_ARGS[@]}" --push .    
+        docker buildx build --platform "$DOCKER_BUILD_PLATFORMS" $BUILD_TAG_ARGS --push .
+ 
       
   # Run only on tag pipelines. For normal pushes the pipeline will still be CREATED but jobs will be skipped.
   rules:
