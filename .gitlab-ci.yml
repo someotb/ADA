@@ -15,7 +15,7 @@ stages:
 
 variables:
   # Docker-in-Docker settings
-  DOCKER_HOST: "tcp://docker:2375"
+  DOCKER_HOST: "tcp://docker:2376"
   DOCKER_TLS_CERTDIR: ""
 
   DOCKER_BUILD_PLATFORMS: "linux/amd64,linux/arm64"
@@ -27,7 +27,7 @@ build-and-push:
   services:
     - name: docker:dind
       alias: docker
-      command: ["--tls=false", "--host=tcp://0.0.0.0:2375"]
+      command: ["--tls=false", "--host=tcp://0.0.0.0:2376"]
   # NOTE: runner must be `privileged = true` (Docker executor) for buildx multiarch and binfmt registration
   before_script:
     - echo "DOCKER_HOST is $DOCKER_HOST"
