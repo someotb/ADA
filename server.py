@@ -1,7 +1,6 @@
 from flask import Flask
 import signal, sys
 
-
 app = Flask(__name__)
 
 @app.route("/")
