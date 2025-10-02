@@ -16,7 +16,7 @@
 - `server.py` — сервер на Python
 - `dockerfile` — конфигурация Docker образа
 - `.gitlab-ci.yml` — конфигурация pipline
-- `src` → `README.md` — описание проекта
+- `README.md` — описание проекта
 
 ---
 
@@ -24,7 +24,7 @@
 
 1. **Клонируйте репозиторий:**
    ```sh
-   git clone hhttps://git.csc.sibsutis.ru/ia331s22/arp_ivt.git
+   git clone https://git.csc.sibsutis.ru/ia331s22/arp_ivt.git
    ```
 2. **Перейдите в папку проекта:**
    ```sh
