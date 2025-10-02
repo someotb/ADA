@@ -13,13 +13,16 @@ This repository contains projects and assignments for the **Automation of Work P
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/yourusername/arp_ivt.git
+   git clone https://git.csc.sibsutis.ru/ia331s22/arp_ivt.git
 
 ## 🛠️ Используемые технологии
 
 - Python / Flask
 - VS Code
 - Git
+- Docker
+- Gitlab .yml
+
 
 ## 📞 Контакты
 
