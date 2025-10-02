@@ -20,6 +20,8 @@ This repository contains projects and assignments for the **Automation of Work P
 - Python / Flask
 - VS Code
 - Git
+- Docker
+- Gitlab .yml
 
 ## 📞 Контакты
 
