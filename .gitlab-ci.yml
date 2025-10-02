@@ -1,11 +1,10 @@
-workflow:
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "push"'
-    - if: '$CI_PIPELINE_SOURCE == "web"'
+# workflow:
+#   rules:
+#     - if: '$CI_PIPELINE_SOURCE == "push"'
+#     - if: '$CI_PIPELINE_SOURCE == "web"'
 
 stages:
   - build
-  - create
 
 build_and_push_job:
   stage: build
