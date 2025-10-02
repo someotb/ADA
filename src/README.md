@@ -17,7 +17,7 @@
 - `dockerfile` — конфигурация Docker образа
 - `.gitlab-ci.yml` — конфигурация pipline
 - `src`
-    ↳ `README.md` — описание проекта
+-   ↳ `README.md` — описание проекта
 
 ---
 
