@@ -16,8 +16,7 @@
 - `server.py` — сервер на Python
 - `dockerfile` — конфигурация Docker образа
 - `.gitlab-ci.yml` — конфигурация pipline
-- `src`
--   ↳ `README.md` — описание проекта
+- `src` → `README.md` — описание проекта
 
 ---
 
