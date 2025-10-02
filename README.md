@@ -23,7 +23,7 @@
 
 1. **Клонируйте репозиторий:**
    ```sh
-   git clone https://github.com/yourusername/arp_ivt.git
+   git clone hhttps://git.csc.sibsutis.ru/ia331s22/arp_ivt.git
    ```
 2. **Перейдите в папку проекта:**
    ```sh
