@@ -1,32 +1,33 @@
-# 🌟 ARP IVT Project Repository
+# 🚀 ARP IVT Project Repository
 
-> **Author:** Kirill Liubimov  
-> **Group:** IA-331  
+> **Author:** Liubimov Kirill  
+> **Group:** IA-331
 
+---
 
+## 📚 Описание
 
-## 📖 About
+Этот репозиторий содержит проекты и задания по второй лабараторной работе
 
-This repository contains projects and assignments for the **Automation of Work Processes (ARP)** course, created by **Kirill Liubimov**, a student of group **IA-331**.
+---
 
-## 🚀 Quick Start
+## 🗂️ Структура проекта
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://git.csc.sibsutis.ru/ia331s22/arp_ivt.git
+- `server.py` — сервер на Python
+- `dockerfile` — конфигурация Docker образа
+- `.gitlab-ci.yml` — конфигурация pipline
+- `src`
+    ↳ `README.md` — описание проекта
 
-## 🛠️ Используемые технологии
+---
 
-- Python / Flask
-- VS Code
-- Git
-- Docker
-- Gitlab .yml
+## ⚡ Быстрый старт
 
-
-## 📞 Контакты
-
-- Email: llyryk934@gmail.com
-- Telegram: [@watashia12](https://t.me/watashia12)
-
-> _Успехов в изучении и разработке!_
+1. **Клонируйте репозиторий:**
+   ```sh
+   git clone hhttps://git.csc.sibsutis.ru/ia331s22/arp_ivt.git
+   ```
+2. **Перейдите в папку проекта:**
+   ```sh
+   cd arp_ivt
+   ```
