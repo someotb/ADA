@@ -1,17 +1,17 @@
-# 🚀 ARP IVT Project Repository
+# ARP IVT Project Repository
 
 > **Author:** Liubimov Kirill  
 > **Group:** IA-331
 
 ---
 
-## 📚 Описание
+## Описание
 
 Этот репозиторий содержит проекты и задания по второй лабараторной работе
 
 ---
 
-## 🗂️ Структура проекта
+## Структура проекта
 
 - `server.py` — сервер на Python
 - `dockerfile` — конфигурация Docker образа
@@ -20,7 +20,7 @@
 
 ---
 
-## ⚡ Быстрый старт
+## Быстрый старт
 
 1. **Клонируйте репозиторий:**
    ```sh
@@ -29,4 +29,12 @@
 2. **Перейдите в папку проекта:**
    ```sh
    cd arp_ivt
+   ```
+3. **Комиты**
+   ```
+   git add . && git commit -m "Your commit" && git push
+   ```
+4. **Теги**
+   ```
+   git tag YOURTAG && git push origin YOURTAG
    ```
