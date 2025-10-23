@@ -1,21 +1,21 @@
-# 🌟 ARP IVT Project Repository
+# ARP IVT Project Repository
 
 > **Author:** Kirill Liubimov  
 > **Group:** IA-331  
 
 
 
-## 📖 About
+## About
 
 This repository contains projects and assignments for the **Automation of Work Processes (ARP)** course, created by **Kirill Liubimov**, a student of group **IA-331**.
 
-## 🚀 Quick Start
+## Quick Start
 
 1. **Clone the repository:**
    ```bash
    git clone https://git.csc.sibsutis.ru/ia331s22/arp_ivt.git
 
-## 🛠️ Используемые технологии
+## Используемые технологии
 
 - Python / Flask
 - VS Code
@@ -23,7 +23,7 @@ This repository contains projects and assignments for the **Automation of Work P
 - Docker
 - Gitlab .yml
 
-## 📞 Контакты
+## Контакты
 
 - Email: llyryk934@gmail.com
 - Telegram: [@watashia12](https://t.me/watashia12)
