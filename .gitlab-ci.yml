@@ -20,4 +20,4 @@ build_and_push_job:
       when: always
     - when: manual
 
-# Проверочная строка
+# Проверочная строка .
