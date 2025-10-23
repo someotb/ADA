@@ -7,6 +7,10 @@ app = Flask(__name__)
 def hello():
     return "Hello!"
 
+@app.route("/lab")
+def lab():
+    return "2"
+
 def signals(sig, frame):
     print("Server stopping...")
     print("Sever stopped!")
